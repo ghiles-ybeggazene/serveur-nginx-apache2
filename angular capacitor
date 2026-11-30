@@ -72,6 +72,16 @@ Lance « Angular: Restart Angular Language server ».
 
 
 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+npx ng g c mentions-legales --type=component   
+
+npx ng g s password --type=service    
+
+=========================================================================
+
+
+
 
 npm run serve:brand -- clem && ng serve       # Clem'
 npm run serve:brand -- ame && ng serve        # Ardenne Métropole (AM-E)
