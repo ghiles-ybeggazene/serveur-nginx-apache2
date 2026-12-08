@@ -78,7 +78,7 @@ npx ng g c mentions-legales --type=component
 
 npx ng g s password --type=service    
 
-=========================================================================
+============================  Web   =============================================
 
 build-brand.ts   export const BUILD_BRAND: string | null = null;
 
@@ -87,6 +87,46 @@ npx ng build --configuration production    // pour builder toutes marques grises
 
 
 
+=========================== Android ==================================================
+
+node scripts/apply-brand.mjs clem
+
+Le message doit indiquer Clem' (com.clem.mobi) v4.9.0 build ….
+
+Builder le site web de l'app  ----------------------------
+
+npx ng build --configuration production
+
+Copier le build dans le projet Android    --------------
+
+npx cap sync android
+
+
+
+Si le dossier android/ n'existe pas encore, fais d'abord npx cap add android.
+
+4. Ouvrir Android Studio
+
+bash
+npx cap open android
+
+5. Générer le fichier
+
+Dans Android Studio : Build → Generate Signed App Bundle / APK.
+
+AAB pour le Play Store, APK pour installer directement sur un téléphone.
+Choisis le keystore de l'app Clem : il faut celui qui a servi aux versions déjà publiées, sinon le Play Store refusera la mise à jour.
+Choisis la variante release.
+
+Le fichier arrive dans android/app/release/.
+
+À vérifier avant d'envoyer sur le Play Store
+
+Numéro de version : le versionCode dans android/app/build.gradle doit être plus grand que celui déjà en ligne. Ton script l'a peut-être réglé (« build 29933946 »).
+Footer et pages légales : le footer est caché dans l'app (Capacitor.isNativePlatform()), les pages légales sont dans le menu.
+Liens après paiement : les adresses de retour, comme /payment/confirm après le 3D Secure, doivent rouvrir l'app ou le site correctement.
+
+Si tu m'envoies ton package.json, je te donne les commandes exactes de tes scripts, par exemple un npm run android:clem s'il existe.
 
 
 
