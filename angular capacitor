@@ -89,17 +89,20 @@ npx ng build --configuration production    // pour builder toutes marques grises
 
 =========================== Android ==================================================
 
-node scripts/apply-brand.mjs clem
+node scripts/apply-brand.mjs clem          # marque Clem en mode natif
+npx ng build --configuration production    # build du site
+npx cap sync android                       # copie dans android/
+cd android
+./gradlew bundleRelease                    # AAB pour le Play Store
+# ou : ./gradlew assembleRelease           # APK à installer directement
 
-Le message doit indiquer Clem' (com.clem.mobi) v4.9.0 build ….
+Où trouver le fichier
 
-Builder le site web de l'app  ----------------------------
+AAB : android/app/build/outputs/bundle/release/app-release.aab
+APK : android/app/build/outputs/apk/release/app-release.apk
 
-npx ng build --configuration production
 
-Copier le build dans le projet Android    --------------
 
-npx cap sync android
 
 
 
