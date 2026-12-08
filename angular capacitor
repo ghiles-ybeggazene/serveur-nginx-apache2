@@ -80,6 +80,17 @@ npx ng g s password --type=service
 
 =========================================================================
 
+build-brand.ts   export const BUILD_BRAND: string | null = null;
+
+npx ng build --configuration production    // pour builder toutes marques grises 
+
+
+
+
+
+
+
+
 
 
 
