@@ -102,8 +102,51 @@ AAB : android/app/build/outputs/bundle/release/app-release.aab
 APK : android/app/build/outputs/apk/release/app-release.apk
 
 
+========================== ios ===================================================
+
+node scripts/apply-brand.mjs clem          # marque Clem en mode natif
+npx ng build --configuration production    # build du site
+npx cap sync ios                           # copie dans ios/ et installe les dépendances (pods)
+npx cap open ios                           # ouvre Xcode
 
 
+Si le dossier ios/ n'existe pas encore, crée-le d'abord :
+
+bash
+npm install @capacitor/ios
+npx cap add ios
+
+Si cap sync ios se plaint de CocoaPods, installe-le avec sudo gem install cocoapods ou brew install cocoapods.
+
+2. Régler l'app dans Xcode
+
+Clique sur le projet App à gauche, puis sur la cible App.
+
+Signing & Capabilities :
+Team : l'équipe Apple de Clem ;
+Bundle Identifier : com.clem.mobi ;
+Automatically manage signing coché.
+General :
+Version : 4.9.0 ;
+Build : un numéro plus grand que celui de la dernière version envoyée.
+
+3. Tester sur un iPhone
+
+Branche l'iPhone, choisis-le en haut de la fenêtre, puis clique sur ▶. La première fois, il faut autoriser le développeur sur le téléphone, dans Réglages → Général → VPN et gestion de l'appareil.
+
+4. Créer l'archive et l'envoyer
+
+En haut de Xcode, choisis l'appareil Any iOS Device (arm64), pas un simulateur.
+Product → Archive. Une fois l'archive créée, la fenêtre Organizer s'ouvre.
+Distribute App → App Store Connect → Upload.
+
+Le build apparaît dans App Store Connect après quelques minutes de traitement. Tu peux alors le tester via TestFlight, ou l'ajouter à une nouvelle version et l'envoyer en examen chez Apple.
+
+Pièges fréquents
+
+Numéro de build : il doit être différent à chaque envoi, même si la version ne change pas.
+Page blanche au lancement : webDir est faux dans capacitor.config.ts, comme pour Android.
+Textes d'autorisation : Apple refuse l'app si un texte manque dans ios/App/App/Info.plist. Pour la géolocalisation (« Autour de moi »), il faut NSLocationWhenInUseUsageDescription. Pour la photo du selfie et des documents, il faut NSCameraUsageDescription et NSPhotoLibraryUsageDescription.
 
 
 Si le dossier android/ n'existe pas encore, fais d'abord npx cap add android.
